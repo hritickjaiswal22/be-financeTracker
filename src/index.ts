@@ -1,5 +1,7 @@
+import 'dotenv/config'
 import express from 'express'
 import dotenv from 'dotenv'
+import authRoutes from './routes/auth.route'
 
 dotenv.config()
 
@@ -11,6 +13,8 @@ app.use(express.json())
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', message: 'Finance Tracker API is running' })
 })
+
+app.use('/api/auth', authRoutes)
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`)
