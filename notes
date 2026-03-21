@@ -1,2 +1,24 @@
 https://claude.ai/chat/c01ecf0f-5b7d-4713-a64e-a65edf749419
 https://gemini.google.com/app/c3428e75b6210129?hl=en-IN
+
+https://claude.ai/chat/96517b40-2754-4020-b14f-0e878906b0ea
+What is an ORM?
+ORM stands for Object-Relational Mapper. It's a tool that lets you interact with a database using your programming language instead of writing raw SQL.
+
+The Problem It Solves
+Without an ORM, to fetch a user from a database you'd write:
+SELECT \* FROM users WHERE id = 1;
+
+Then you'd manually take that result and map it into a JavaScript object to use in your code. Every query, every table — you do this by hand.
+With an ORM, the same thing looks like:
+const user = await User.findById(1);
+
+It's just a function call. The ORM writes the SQL for you behind the scenes and hands you back a proper object.
+
+What an ORM Does For You
+
+Translates your code into SQL queries automatically
+Maps database rows into objects you can work with in code
+Handles relationships (e.g. a User has many Posts)
+Manages database connections
+Often handles migrations (changes to your table structure over time)
