@@ -22,3 +22,5 @@ Maps database rows into objects you can work with in code
 Handles relationships (e.g. a User has many Posts)
 Manages database connections
 Often handles migrations (changes to your table structure over time)
+
+https://gemini.google.com/app/40b9fbab0bda115a?hl=en-IN
