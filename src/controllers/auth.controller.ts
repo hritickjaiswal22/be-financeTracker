@@ -23,11 +23,17 @@ export const register = async (req: Request, res: Response) => {
 
     const user = await prisma.user.create({
       data: { email, password: hashedPassword, name },
-      select: { id: true, email: true, name: true, createdAt: true },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        createdAt: true,
+        role: true,
+      },
     });
 
     const token = jwt.sign(
-      { userId: user.id },
+      { userId: user.id, userRole: user.role },
       process.env.JWT_SECRET as string,
       { expiresIn: (process.env.JWT_EXPIRES_IN || "7d") as "7d" },
     );
@@ -63,13 +69,18 @@ export const login = async (req: Request, res: Response) => {
     }
 
     const token = jwt.sign(
-      { userId: user.id },
+      { userId: user.id, userRole: user.role },
       process.env.JWT_SECRET as string,
       { expiresIn: (process.env.JWT_EXPIRES_IN || "7d") as "7d" },
     );
 
     res.json({
-      user: { id: user.id, email: user.email, name: user.name },
+      user: {
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        role: user.role,
+      },
       token,
     });
   } catch (error) {

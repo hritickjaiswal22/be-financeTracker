@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import dotenv from "dotenv";
 import authRoutes from "./routes/auth.route";
+import categoryRoutes from "./routes/category.route";
 
 dotenv.config();
 
@@ -15,6 +16,7 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/categories", categoryRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
